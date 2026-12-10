@@ -22,6 +22,9 @@ COPY . .
 # Build the app
 RUN npm run build
 
+# Drop dev dependencies; the runtime stage reuses these exact node_modules
+RUN npm prune --omit=dev
+
 # Production stage
 FROM node:20-slim
 
@@ -33,14 +36,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl3 \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy package files
-COPY package*.json ./
+# Copy package files and prisma schema
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/prisma ./prisma
 
-# Copy prisma schema
-COPY prisma ./prisma
-
-# Install production dependencies fresh in Linux environment
-RUN npm install --only=production --no-save
+# Reuse the builder's node_modules (incl. generated Prisma client) so runtime package
+# versions always match the ones the app was built with. Reinstalling here let Next.js
+# drift from the build version (builder has no lockfile) and caused 500s on every route.
+COPY --from=builder /app/node_modules ./node_modules
 
 # Copy built app from builder stage
 COPY --from=builder /app/.next ./.next
