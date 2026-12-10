@@ -1,11 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function HeroNav({ dark = false }: { dark?: boolean }) {
+export function HeroNav({ dark: alwaysDark = false }: { dark?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [overDark, setOverDark] = useState(false);
+
+  // Go dark while a section marked data-nav-dark is behind the nav (e.g. the 3D build section).
+  useEffect(() => {
+    const check = () => {
+      const y = 32; // vertical middle of the 64px nav
+      setOverDark(
+        Array.from(document.querySelectorAll("[data-nav-dark]")).some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= y && r.bottom >= y;
+        }),
+      );
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  const dark = alwaysDark || overDark;
   const header = dark
     ? "bg-zinc-950/60 backdrop-blur-md border-b border-white/10"
     : "bg-white border-b border-stone-100 shadow-sm";
@@ -15,18 +38,20 @@ export function HeroNav({ dark = false }: { dark?: boolean }) {
   const menu = dark ? "bg-zinc-950/95 border-white/10" : "bg-white border-stone-100";
 
   return (
-    <header className={`${header} sticky top-0 z-[100]`}>
+    <header className={`${header} sticky top-0 z-[100] transition-colors duration-300`}>
       <nav className="max-w-[1440px] mx-auto px-6 md:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center shrink-0">
           <img src="/horizontal.svg" alt="StickModel" className="h-8 w-auto" />
         </Link>
         <div className="hidden md:flex items-center gap-10">
+          {/* What We Do page disabled
           <Link
             href="/what-we-do"
             className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
           >
             What We Do
           </Link>
+          */}
           <Link
             href="/about"
             className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
@@ -96,6 +121,7 @@ export function HeroNav({ dark = false }: { dark?: boolean }) {
             className={`md:hidden ${menu} border-t overflow-hidden`}
           >
             <div className="flex flex-col px-6 py-4 gap-4">
+              {/* What We Do page disabled
               <Link
                 href="/what-we-do"
                 className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
@@ -103,6 +129,7 @@ export function HeroNav({ dark = false }: { dark?: boolean }) {
               >
                 What We Do
               </Link>
+              */}
               <Link
                 href="/about"
                 className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}

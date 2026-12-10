@@ -15,11 +15,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 1.0,
     },
-    {
-      url: `${base}/what-we-do`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
+    // What We Do page disabled
+    // {
+    //   url: `${base}/what-we-do`,
+    //   changeFrequency: "monthly",
+    //   priority: 0.9,
+    // },
     {
       url: `${base}/pricing`,
       changeFrequency: "monthly",

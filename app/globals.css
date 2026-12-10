@@ -473,3 +473,25 @@ h4 { font-size: 1.125rem; }
     @apply bg-background text-foreground;
   }
 }
+/* Shine sweep for primary CTAs (see components/contact-button.tsx) */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: btn-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btn-shine {
+  0%, 55% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { display: none; }
+}

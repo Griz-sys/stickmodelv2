@@ -21,7 +21,7 @@ export function FaqSection({
       <div className="max-w-4xl mx-auto px-6">
         {heading && (
           <h2
-            className={`text-3xl font-semibold mb-4 ${dark ? "text-white" : "text-slate-900"}`}
+            className={`text-3xl! font-semibold mb-4 ${dark ? "text-white!" : "text-slate-900!"}`}
           >
             {heading}
           </h2>
@@ -42,7 +42,7 @@ export function FaqSection({
               }`}
             >
               <summary
-                className={`flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:content-none [&::-webkit-details-marker]:hidden ${
+                className={`flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-lg marker:content-none [&::-webkit-details-marker]:hidden ${
                   dark ? "text-white" : "text-slate-900"
                 }`}
               >
@@ -65,9 +65,9 @@ export function FaqSection({
                 </span>
               </summary>
               <p
-                className={`mt-3 text-sm leading-relaxed border-l-4 pl-4 ${
+                className={`mt-3 text-base leading-relaxed border-l-4 pl-4 ${
                   dark
-                    ? "text-zinc-400 border-[#E67E00]/60"
+                    ? "text-zinc-300 border-[#E67E00]/60"
                     : "text-slate-600 border-[#E67E00]"
                 }`}
               >

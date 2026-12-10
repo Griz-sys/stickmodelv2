@@ -174,7 +174,7 @@ function Frame({ progress }: { progress: MotionValue<number> }) {
 
   useFrame((state, dt) => {
     // Ease toward the scroll position so wheel jumps still animate smoothly.
-    smooth.current = THREE.MathUtils.damp(smooth.current, progress.get(), 6, dt);
+    smooth.current = THREE.MathUtils.damp(smooth.current, progress.get(), 10, dt);
     const p = smooth.current;
 
     members.forEach((m, i) => {

@@ -39,7 +39,7 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
         {/* Col 2 — Links */}
         <div className="flex flex-col gap-3">
           <p className={`text-[10px] font-bold uppercase tracking-widest ${heading} mb-1`}>Quick Links</p>
-          <Link href="/what-we-do" className={`text-sm ${link}`}>What We Do</Link>
+          {/* <Link href="/what-we-do" className={`text-sm ${link}`}>What We Do</Link> */}
           <Link href="/pricing" className={`text-sm ${link}`}>Pricing</Link>
           <Link href="/faq" className={`text-sm ${link}`}>FAQ</Link>
           <Link href="/contact" className={`text-sm ${link}`}>Contact</Link>
