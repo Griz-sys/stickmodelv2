@@ -7,6 +7,7 @@ const publicPaths = [
   '/login',
   '/signup',
   '/about',
+  '/what-we-do',
   '/pricing',
   '/contact',
   '/faq',

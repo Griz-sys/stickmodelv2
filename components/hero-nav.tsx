@@ -4,43 +4,56 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function HeroNav() {
+export function HeroNav({ dark = false }: { dark?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const header = dark
+    ? "bg-zinc-950/60 backdrop-blur-md border-b border-white/10"
+    : "bg-white border-b border-stone-100 shadow-sm";
+  const link = dark ? "text-zinc-300 hover:text-white" : "text-stone-500 hover:text-stone-900";
+  const mobileLink = dark ? "text-zinc-300" : "text-stone-600";
+  const bar = dark ? "bg-white" : "bg-stone-800";
+  const menu = dark ? "bg-zinc-950/95 border-white/10" : "bg-white border-stone-100";
 
   return (
-    <header className="bg-white sticky top-0 z-[100] border-b border-stone-100 shadow-sm">
+    <header className={`${header} sticky top-0 z-[100]`}>
       <nav className="max-w-[1440px] mx-auto px-6 md:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center shrink-0">
           <img src="/horizontal.svg" alt="StickModel" className="h-8 w-auto" />
         </Link>
         <div className="hidden md:flex items-center gap-10">
           <Link
+            href="/what-we-do"
+            className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
+          >
+            What We Do
+          </Link>
+          <Link
             href="/about"
-            className="text-stone-500 hover:text-stone-900 font-medium text-[13px] tracking-widest uppercase transition-colors"
+            className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
           >
             About
           </Link>
           <Link
             href="/pricing"
-            className="text-stone-500 hover:text-stone-900 font-medium text-[13px] tracking-widest uppercase transition-colors"
+            className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
           >
             Pricing
           </Link>
           <Link
             href="/blog"
-            className="text-stone-500 hover:text-stone-900 font-medium text-[13px] tracking-widest uppercase transition-colors"
+            className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
           >
             Blog
           </Link>
           <Link
             href="/faq"
-            className="text-stone-500 hover:text-stone-900 font-medium text-[13px] tracking-widest uppercase transition-colors"
+            className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
           >
             FAQ
           </Link>
           <Link
             href="/contact"
-            className="text-stone-500 hover:text-stone-900 font-medium text-[13px] tracking-widest uppercase transition-colors"
+            className={`${link} font-medium text-[13px] tracking-widest uppercase transition-colors`}
           >
             Contact
           </Link>
@@ -57,17 +70,17 @@ export function HeroNav() {
           aria-label="Toggle menu"
         >
           <span
-            className={`block w-6 h-0.5 bg-stone-800 transition-transform duration-200 ${
+            className={`block w-6 h-0.5 ${bar} transition-transform duration-200 ${
               mobileMenuOpen ? "rotate-45 translate-y-2" : ""
             }`}
           />
           <span
-            className={`block w-6 h-0.5 bg-stone-800 transition-opacity duration-200 ${
+            className={`block w-6 h-0.5 ${bar} transition-opacity duration-200 ${
               mobileMenuOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block w-6 h-0.5 bg-stone-800 transition-transform duration-200 ${
+            className={`block w-6 h-0.5 ${bar} transition-transform duration-200 ${
               mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
             }`}
           />
@@ -80,40 +93,47 @@ export function HeroNav() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-white border-t border-stone-100 overflow-hidden"
+            className={`md:hidden ${menu} border-t overflow-hidden`}
           >
             <div className="flex flex-col px-6 py-4 gap-4">
               <Link
+                href="/what-we-do"
+                className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                What We Do
+              </Link>
+              <Link
                 href="/about"
-                className="text-stone-600 font-medium text-sm uppercase tracking-widest py-2"
+                className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 About
               </Link>
               <Link
                 href="/pricing"
-                className="text-stone-600 font-medium text-sm uppercase tracking-widest py-2"
+                className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Pricing
               </Link>
               <Link
                 href="/blog"
-                className="text-stone-600 font-medium text-sm uppercase tracking-widest py-2"
+                className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Blog
               </Link>
               <Link
                 href="/faq"
-                className="text-stone-600 font-medium text-sm uppercase tracking-widest py-2"
+                className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 FAQ
               </Link>
               <Link
                 href="/contact"
-                className="text-stone-600 font-medium text-sm uppercase tracking-widest py-2"
+                className={`${mobileLink} font-medium text-sm uppercase tracking-widest py-2`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Contact
