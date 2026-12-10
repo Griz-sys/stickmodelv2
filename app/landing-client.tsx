@@ -149,7 +149,7 @@ export default function LandingPage() {
                 href="/login"
                 className="bg-stone-900 text-white px-8 py-4 font-bold uppercase text-sm tracking-widest hover:bg-stone-800 transition-colors text-center"
               >
-                GET STARTED
+                REQUEST ACCESS
               </Link>
             </motion.div>
           </div>
@@ -284,7 +284,7 @@ export default function LandingPage() {
               >
                 Have drawings ready? Let&apos;s talk about your project.
               </p>
-              <ContactButton className="shrink-0" />
+              <ContactButton className="shrink-0" href="/login">Request Access</ContactButton>
             </div>
           </div>
         </section>
@@ -401,7 +401,7 @@ export default function LandingPage() {
                 <p className="text-stone-500 mt-5 text-base md:text-lg">
                   The sooner you have the geometry, the sooner the work downstream can start.
                 </p>
-                <ContactButton className="mt-8" />
+                <ContactButton className="mt-8" href="/login">Request Access</ContactButton>
               </div>
 
               <div className="lg:col-span-8 divide-y divide-stone-200 border-y border-stone-200">

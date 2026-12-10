@@ -184,10 +184,10 @@ export function BuildSection() {
                 </span>
               ) : (
                 <Link
-                  href="/contact"
+                  href="/login"
                   className="btn-shine inline-block rounded-full bg-[#E67E00] px-7 py-3 text-sm font-bold text-white hover:bg-[#d66c00] transition-colors"
                 >
-                  Contact Us →
+                  Request Access →
                 </Link>
               )}
             </motion.div>

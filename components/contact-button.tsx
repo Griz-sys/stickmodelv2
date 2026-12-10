@@ -6,13 +6,15 @@ import { cn } from "@/lib/utils";
 export function ContactButton({
   className,
   children = "Contact Us",
+  href = "/contact",
 }: {
   className?: string;
   children?: React.ReactNode;
+  href?: string;
 }) {
   return (
     <Link
-      href="/contact"
+      href={href}
       className={cn(
         "btn-shine group inline-flex items-center justify-center gap-3 bg-[#E67E00] text-white px-8 py-4 font-bold uppercase text-sm tracking-widest hover:bg-[#d66c00] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#E67E00]/30 transition-all",
         className,
