@@ -10,6 +10,7 @@ import { HeroNav } from "@/components/hero-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FaqSection } from "@/components/faq-section";
 import { FaqJsonLd } from "@/components/faq-json-ld";
+import { trackLead } from "@/lib/analytics/tracking";
 
 const CONTACT_FAQS = [
   {
@@ -85,6 +86,7 @@ export default function ContactPage() {
         return;
       }
 
+      trackLead("contact_form");
       setIsSubmitting(false);
       setIsSubmitted(true);
     } catch (err) {

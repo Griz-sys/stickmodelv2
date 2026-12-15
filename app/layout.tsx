@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import Script from "next/script";
 import { AuthenticatedNav } from "@/components/auth/authenticated-nav";
 import { JsonLd } from "@/components/json-ld";
+import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { ORGANIZATION_JSON_LD, WEBSITE_JSON_LD, SITE_URL } from "@/lib/site-schema";
 import "./globals.css";
 
@@ -73,6 +74,8 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="antialiased bg-[#fafaf8] min-h-screen">
+        <AnalyticsProvider />
+
         {/* Authenticated Navigation (only shows on protected pages) */}
         <AuthenticatedNav />
 

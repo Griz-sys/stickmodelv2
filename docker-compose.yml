@@ -39,6 +39,10 @@ services:
       - PAYU_MERCHANT_SALT=${PAYU_MERCHANT_SALT}
       - FILE_UPLOAD_WEBHOOK_URL=${FILE_UPLOAD_WEBHOOK_URL}
       - FILE_UPLOAD_WEBHOOK_SECRET=${FILE_UPLOAD_WEBHOOK_SECRET}
+      # Marketing tags (optional; served at runtime via /api/analytics/config)
+      - GTM_CONTAINER_ID=${GTM_CONTAINER_ID:-}
+      - LINKEDIN_PARTNER_ID=${LINKEDIN_PARTNER_ID:-}
+      - LINKEDIN_CONVERSION_ID=${LINKEDIN_CONVERSION_ID:-}
     volumes:
       - ./uploads:/app/uploads   # For any local uploads if needed
     networks:

@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import { trackLead } from "@/lib/analytics/tracking";
 
 function LoginForm() {
   const router = useRouter();
@@ -108,6 +109,8 @@ function LoginForm() {
           const data = await response.json();
           if (!response.ok)
             throw new Error(data.error || "Failed to send request");
+
+          trackLead("request_access_form");
 
           setFormData({
             name: "",
