@@ -9,7 +9,7 @@ set -e
 GITHUB_ORG="${1:-griz-sys}"
 IMAGE_NAME="stickmodel"
 REGISTRY="ghcr.io/$GITHUB_ORG/$IMAGE_NAME"
-VERSION="${2:-latest}"
+VERSION="${2:-v1.0.0}"  # docker-compose.yml on the droplet pulls :v1.0.0
 
 echo "=========================================="
 echo "Docker Image Push Script (GHCR)"
@@ -41,7 +41,9 @@ fi
 # Step 1: Build the image
 echo ""
 echo "📦 Building Docker image..."
-docker compose build
+# Build directly: docker-compose.yml has its build section commented out, so
+# `docker compose build` builds nothing and a stale local image would be pushed.
+docker build --no-cache -t stickmodel-stickmodel:latest .
 
 # Step 2: Tag the image
 echo ""
